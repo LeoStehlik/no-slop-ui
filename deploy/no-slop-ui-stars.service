@@ -1,0 +1,14 @@
+[Unit]
+Description=Refresh No Slop UI public GitHub star count
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+CacheDirectory=no-slop-ui
+ExecStart=/usr/bin/python3 -I /usr/local/lib/no-slop-ui/update-stars.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+TimeoutStartSec=40
