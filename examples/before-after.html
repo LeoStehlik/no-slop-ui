@@ -51,19 +51,35 @@
     .sidebar { border-right: 1px solid var(--border); background: #f6f8fa; padding: 18px 14px; }
     .nav-item { padding: 8px 10px; border-radius: 6px; color: var(--muted); }
     .nav-item.active { background: #eaeef2; color: var(--text); font-weight: 600; }
-    .content { padding: 24px; }
-    .toolbar { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 20px; }
+    .content { min-width: 0; padding: 24px; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 20px; }
     .button { border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 6px; padding: 8px 12px; font-weight: 600; }
     table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
     th { background: #f6f8fa; font-size: 13px; }
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .good-demo { grid-template-columns: 1fr; } .sidebar { border-right: 0; border-bottom: 1px solid var(--border); } }
+    .toolbar > div { flex: 1 1 160px; }
+    .button { white-space: nowrap; }
+    th, td { overflow-wrap: anywhere; }
+    @media (max-width: 1100px) {
+      .good-demo { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      main { padding: 24px 12px; }
+      .content, .bad-demo, .bad-card { padding: 14px; }
+      .bad-card h2 { font-size: 28px; }
+      .bad-metric { padding: 10px 6px; }
+      th, td { padding: 8px 6px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>Before and after</h1>
-    <p>A compact example of what no-slop-ui is trying to block: decorative AI dashboard habits replaced with a plain interface a user could actually work in.</p>
+    <p>Which item is blocked, and who owns it? Compare the two mockups, then resize the window and check whether you can still see the answer.</p>
     <section class="grid" aria-label="before and after examples">
       <div class="frame">
         <div class="label">Before: generated UI slop</div>

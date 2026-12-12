@@ -2,40 +2,55 @@
 
 ![Validate](https://github.com/LeoStehlik/no-slop-ui/actions/workflows/validate.yml/badge.svg)
 
-**Stop AI agents shipping generic frontend sludge.**
+**A frontend design and UI review skill for Codex, Claude Code, OpenClaw and Cursor.**
 
-`no-slop-ui` is a small design guardrail for Codex, Claude Code, OpenClaw, and other coding agents. It gives the agent concrete rules before it builds a visible UI, then gives the reviewer a checklist before the work is accepted.
+Use `no-slop-ui` to catch generic AI slop in dashboards, forms and tables. It gives your coding agent concrete design rules and a checklist to show whether the screen works for the person using it.
 
-Use it when an AI coding agent reaches for glass panels, purple gradients, oversized cards, fake dashboards, vague SaaS copy, or hero sections where a real product screen should be.
+## Before and after
 
-## Start Here
+Which review is blocked, and who owns it? Try answering that from each dashboard.
 
-```bash
-git clone https://github.com/LeoStehlik/no-slop-ui.git
-cd no-slop-ui
-python3 scripts/validate_skill_repo.py
-open examples/before-after.html
-```
+![Before and after dashboard review](assets/no-slop-ui-before-after.svg)
 
-For agent work, paste or reference [`SKILL.md`](SKILL.md), then review the output with [`examples/review-checklist.md`](examples/review-checklist.md).
+[Read the design decisions and checklist verdict](docs/conversion-proof.md).
+
+## Try a UI review
+
+Pick a screen your agent has built. Give it [the rules](SKILL.md) and this prompt.
 
 ```text
-Read no-slop-ui/SKILL.md before changing this UI. Build the actual product screen first. Avoid decorative gradients, glass panels, nested cards, oversized radius, fake metrics, and vague SaaS copy. After the change, run the no-slop-ui checklist and report any failures before calling it done.
+Review this screen before changing it. What is the user's main task?
+Check it at phone, tablet and desktop widths. Flag anything clipped,
+any missing state and any decoration that competes with the task.
+Use the no-slop-ui checklist. Show the smallest useful fix and give
+a PASS, REVISE or ESCALATE verdict with evidence.
 ```
 
-## Credibility Artifact
+[Review checklist](examples/review-checklist.md) · [Prompts for Codex, Claude Code and Cursor](docs/agent-snippets.md) · [Local example](#run-the-example-locally)
 
-![No Slop UI before/after artifact](assets/no-slop-ui-before-after.svg)
+## Install the skill
 
-The full proof artifact is in [`docs/conversion-proof.md`](docs/conversion-proof.md). It shows the exact before/after UI failure, the review notes, the checklist verdict, and the concrete changes that move an AI-looking dashboard toward a usable work surface.
+Choose one method. Review the [skill](SKILL.md) and [references](references/) before installing.
+
+**[OpenClaw via ClawHub](https://clawhub.ai/leostehlik/skills/no-slop-ui)**
+
+```bash
+openclaw skills install @leostehlik/no-slop-ui
+```
+
+**[Codex, Claude Code and other supported agents via skills.sh](https://www.skills.sh/leostehlik/no-slop-ui/no-slop-ui)**
+
+```bash
+npx skills add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui
+```
 
 ## Recent Work
 
-These are live interfaces built with the same restrained rules, not generated concept screens. The stack notes and decisions are in [`examples/recent-work.md`](examples/recent-work.md).
+See how the rules work in [two shipped interfaces](examples/recent-work.md).
 
 ### WrenLore website
 
-Product-led marketing without the usual gradient SaaS hero or invented dashboard mockup. Astro provides the shell; real WrenLore screenshots do the explaining.
+The homepage shows the actual wiki editor. A visitor can judge how legible a busy page is before installing anything. [See the layout decisions](examples/recent-work.md#wrenlore-website) or [try editing a page](https://wrenlore.com/demo/?ref=no-slop-ui).
 
 [![WrenLore website](assets/recent-work/wrenlore-website.png)](https://wrenlore.com/)
 
@@ -85,29 +100,17 @@ Copy the relevant snippet from [`docs/agent-snippets.md`](docs/agent-snippets.md
 
 Use [`examples/review-checklist.md`](examples/review-checklist.md) after an agent generates or edits UI.
 
-A simple rule: if two or more checklist sections fail, revise before calling the UI done.
+Revise for a hard visual ban or two failed checks. Escalate conflicts with accessibility, product constraints or the existing design system.
 
-## Installation
-
-### OpenClaw
-
-Clone this repo into a loaded skills directory:
+## Run the example locally
 
 ```bash
-git clone https://github.com/LeoStehlik/no-slop-ui.git /path/to/your/skills/no-slop-ui
+git clone https://github.com/LeoStehlik/no-slop-ui.git
+cd no-slop-ui
+python3 scripts/validate_skill_repo.py
 ```
 
-Then use it when the task is explicitly about UI design, frontend implementation, visual polish, or design review.
-
-### Codex / Claude Code / other agents
-
-Reference the skill directly in your task:
-
-```text
-Read no-slop-ui/SKILL.md before building this interface.
-```
-
-Or paste the focused snippets from [`docs/agent-snippets.md`](docs/agent-snippets.md).
+Open [examples/before-after.html](examples/before-after.html) in your browser and resize the window. The project validator checks local links and metadata. Use the [review checklist](examples/review-checklist.md) for the interface itself.
 
 ## Repository Map
 
@@ -147,21 +150,13 @@ Good generated UI usually has:
 - Responsive constraints that stop text and controls from overlapping
 - Direct labels and headings that describe the user task
 
-## When To Use Which Repo
+## Share a review
 
-| Need | Use |
-| --- | --- |
-| Turn a fuzzy request into an executable agent brief | [Brief Master](https://github.com/LeoStehlik/brief-master) |
-| Prove one coding task is actually done | [Proof Loop](https://github.com/LeoStehlik/proof-loop) |
-| Improve repeated agent behaviour with evals | [Loopsmith](https://github.com/LeoStehlik/loopsmith) |
-| Keep source-backed memory for long-running agents | [Sovereign Brain](https://github.com/LeoStehlik/decoupled-agent-memory) |
-| Stop frontend agents producing generic UI sludge | [no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) |
-
-A practical chain: Brief Master writes the UI task, No Slop UI constrains the visual output, Proof Loop verifies the work, Loopsmith turns repeated failures into evals, and Sovereign Brain keeps the durable lesson.
+If the checklist caught a real issue, [open an issue](https://github.com/LeoStehlik/no-slop-ui/issues) with the task, viewport and a small, anonymised example. A GitHub star helps other developers find the skill.
 
 ## Inspiration
 
-Inspired by [Uncodixfy](https://github.com/cyxzdev/Uncodixfy) by cyxzdev. Built as our own take: smaller, stricter, and aimed at agent-generated production UI.
+Inspired by [Uncodixfy](https://github.com/cyxzdev/Uncodixfy) by cyxzdev. This version focuses on agent-generated production interfaces.
 
 ## License
 
