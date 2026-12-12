@@ -1,0 +1,9 @@
+{
+  "heading": "Can this person edit the workspace?",
+  "before": "<div class=\"glass\"><small>TEAM SPACE</small><h3>Grow your team</h3><p>alex@example.org</p><span class=\"fake\">Send invite ✦</span></div>",
+  "after": "<div><h3>Invite to Engineering</h3><p>alex@example.org</p><b>Workspace role</b><span class=\"field\">Viewer</span><p>Can read pages and comments. Cannot edit or invite others.</p><span class=\"fake\">Invite as viewer</span></div>",
+  "problem": "The action sends an invite without saying which workspace or permissions it grants.",
+  "fix": "The invite names the workspace and role. Alex can read pages but cannot edit them.",
+  "prompt": "Review this invite form. Can I tell which workspace, person and permissions the action affects before I send it? Make those consequences visible. Preserve the existing permission model and check long addresses on mobile.",
+  "intro": "A good workspace invitation lets the sender check the recipient, destination and level of access before committing."
+}

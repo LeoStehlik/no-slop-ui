@@ -1,0 +1,9 @@
+{
+  "before": "<div class=\"glass\"><small>OPERATIONS HUB</small><h3>Workflow at a glance</h3><p>Your team’s progress, all in one place.</p>\n<div class=\"metrics\"><div><b>98%</b>Efficiency</div><div><b>42k</b>Events</div><div><b>7.3×</b>Growth</div></div></div>",
+  "after": "<div><div class=\"line\"><h3>Review queue</h3><small>3 items</small></div>\n<table aria-label=\"Review queue\"><thead><tr><th>Item</th><th>Status</th><th>Owner</th></tr></thead>\n<tbody><tr><td>API provider</td><td>In review</td><td>Admin</td></tr><tr><td>Model routing</td><td>Ready</td><td>Platform</td></tr><tr><td>Audit log copy</td><td class=\"blocked\">Blocked</td><td>Security</td></tr></tbody></table></div>",
+  "problem": "The numbers look precise, but none of them tells a reviewer where to start.",
+  "fix": "Security owns the blocked audit log copy. Keeping the status and owner on the same row makes that easy to see.",
+  "heading": "Which review needs attention on this dashboard?",
+  "intro": "A dashboard for a reviewer should show the next decision. Compare a metric grid with a queue built from the items that need attention.",
+  "prompt": "Review this dashboard. What decision does the user need to make? Replace any metric that gets in the way with the data needed to make that decision. Keep the existing design system. Check the result at phone, tablet and desktop widths."
+}

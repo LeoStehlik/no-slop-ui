@@ -1,0 +1,12 @@
+<section class="guide">
+<h2>Three empty states that need different copy</h2>
+<dl>
+<dt>There are no records yet</dt>
+<dd>“No reviews yet.” Offer “Create a review” if the person has permission. Otherwise, explain where the first review will come from.</dd>
+<dt>A filter hides every row</dt>
+<dd>“No blocked reviews.” Keep the active filter visible and offer “Clear filter”. Show a total only if the data source supplies one.</dd>
+<dt>The request failed</dt>
+<dd>“Couldn’t load reviews.” Offer “Try again” and keep the filter. A failed request tells you nothing about how many records exist.</dd>
+</dl>
+<p>Open the <a href="/queue.html">working demo</a> and search for “Zebra”. Clear filters and confirm that all eight releases return. That tests the second case. The sample app uses local data, so it cannot reproduce a network failure.</p>
+</section>
