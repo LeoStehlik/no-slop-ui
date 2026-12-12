@@ -1,3 +1,7 @@
+# 0.8.2
+
+- Pin the optional skills.sh installer to version 1.10.1 in the README and demo. Document the required Node.js version.
+
 # 0.8.1
 
 - Lead with the dashboard comparison, a UI review prompt and install commands for ClawHub and skills.sh.

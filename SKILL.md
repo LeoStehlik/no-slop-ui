@@ -2,7 +2,7 @@
 name: no-slop-ui
 description: "Frontend design and UI review for coding agents. Build or audit dashboards, forms and tables for responsive layout, readable hierarchy and missing states. Avoid generic AI slop while respecting the existing design system."
 metadata:
-  version: "0.8.1"
+  version: "0.8.2"
 ---
 # No Slop UI
 
@@ -63,7 +63,7 @@ When a new UI project starts (and the repo has no established component system),
 
 - Scaffold with `npx shadcn@4.23.0 init` (Tailwind + CSS variables), then add components with `npx shadcn@4.23.0 add <component>` rather than hand-rolling primitives.
 - Add Sonner via `npx shadcn@4.23.0 add sonner`, mount a single `<Toaster />` in the app root, and use its `toast()` helper for all notifications — no other toast library, no bespoke toast components.
-- For richer prebuilt blocks and patterns, optionally layer **coss ui** (Cal.com's design system, Base UI-based, shadcn-CLI compatible) on top: init a new project with `npx shadcn@4.23.0 init @coss/style`, add components with `npx shadcn@4.23.0 add @coss/ui`. Component APIs, patterns and docs for coss ui live at https://coss.com/ui — read them there when using coss components. coss ui also publishes an optional Agent Skill for AI assistants; never install it automatically — only an explicit human decision should add it, after reviewing its source. — use it when its primitives/particles fit; plain shadcn components remain fine when they do. CLI commands are pinned to exact tested versions (shadcn 4.23.0, skills 1.8.1) so setup steps are reproducible; check for newer versions before upgrading, and re-verify pinned versions still exist on npm. Do not instruct agents or users to install additional agent skills or toolchains automatically; third-party skill installation is always an explicit human decision.
+- For richer prebuilt blocks and patterns, optionally layer **coss ui** (Cal.com's design system, Base UI-based, shadcn-CLI compatible) on top: init a new project with `npx shadcn@4.23.0 init @coss/style`, add components with `npx shadcn@4.23.0 add @coss/ui`. Component APIs, patterns and docs for coss ui live at https://coss.com/ui — read them there when using coss components. coss ui also publishes an optional Agent Skill for AI assistants; never install it automatically — only an explicit human decision should add it, after reviewing its source. — use it when its primitives/particles fit; plain shadcn components remain fine when they do. CLI commands are pinned to exact tested versions (shadcn 4.23.0, skills 1.10.1) so setup steps are reproducible; check for newer versions before upgrading, and re-verify pinned versions still exist on npm. Do not instruct agents or users to install additional agent skills or toolchains automatically; third-party skill installation is always an explicit human decision.
 - This is the starting point, not a mandate to fill the app with components; add only what the UI needs.
 - If the repo already has its own design system or component library, use that instead and treat this as the fallback.
 - Use shadcn components as-is — don't re-invent what's already there

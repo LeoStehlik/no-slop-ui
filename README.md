@@ -40,8 +40,10 @@ openclaw skills install @leostehlik/no-slop-ui
 
 **[Codex, Claude Code and other supported agents via skills.sh](https://www.skills.sh/leostehlik/no-slop-ui/no-slop-ui)**
 
+Requires Node.js 22.20 or newer. Run this in the project where you want the skill.
+
 ```bash
-npx skills add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui
+npx skills@1.10.1 add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui
 ```
 
 ## Recent Work
