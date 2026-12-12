@@ -2,7 +2,7 @@
 name: no-slop-ui
 description: "Frontend design and UI review for coding agents. Build or audit dashboards, forms and tables for responsive layout, readable hierarchy and missing states. Avoid generic AI slop while respecting the existing design system."
 metadata:
-  version: "0.8.2"
+  version: "0.8.3"
 ---
 # No Slop UI
 

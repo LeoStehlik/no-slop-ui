@@ -1,3 +1,7 @@
+# 0.8.3
+
+- Move the website, templates and deployment files out of the skill repository. The README links to the live comparison. Skill instructions are unchanged.
+
 # 0.8.2
 
 - Pin the optional skills.sh installer to version 1.10.1 in the README and demo. Document the required Node.js version.
