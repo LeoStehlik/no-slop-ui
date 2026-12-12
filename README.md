@@ -6,15 +6,15 @@
 
 Use `no-slop-ui` to catch generic AI slop in dashboards, forms and tables. It gives your coding agent concrete design rules and a checklist to show whether the screen works for the person using it.
 
-**[Compare the release queue](https://no-slop-ui.dev/)** · [Dashboard](https://no-slop-ui.dev/dashboard-ui-review/) · [Invite form](https://no-slop-ui.dev/invite-form-design/) · [Empty state](https://no-slop-ui.dev/empty-state-design/) · [Install](#install-the-skill)
+**[Compare the release queue](https://no-slop-ui.dev/compare/)** · [Dashboard](https://no-slop-ui.dev/dashboard-ui-review/) · [Invite form](https://no-slop-ui.dev/invite-form-design/) · [Empty state](https://no-slop-ui.dev/empty-state-design/) · [Install](#install-the-skill)
 
 ## Before and after
 
 Which release is blocked, and who owns it? Try the [first draft](https://no-slop-ui.dev/queue.html?before) and the [redesign](https://no-slop-ui.dev/queue.html) with the same eight sample releases.
 
-[![Relay release queue mock app before and after UI review. Three complete cards versus eight rows and a detail panel.](site/comparison.png)](https://no-slop-ui.dev/)
+[![Relay release queue mock app before and after UI review. Three complete cards versus eight rows and a detail panel.](https://no-slop-ui.dev/comparison.png)](https://no-slop-ui.dev/compare/)
 
-At 1280 × 800, the first draft shows three complete cards. The redesign shows all eight releases, the owner of the blocked one and the reason it is on hold. [Switch to Phone in the comparison](https://no-slop-ui.dev/) or [read the smaller dashboard walkthrough](docs/conversion-proof.md).
+At 1280 × 800, the first draft shows three complete cards. The redesign shows all eight releases, the owner of the blocked one and the reason it is on hold. [Switch to Phone in the comparison](https://no-slop-ui.dev/compare/) or [read the smaller dashboard walkthrough](docs/conversion-proof.md).
 
 ## Try a UI review
 
@@ -127,7 +127,6 @@ no-slop-ui/
 │   ├── banned-patterns.md           Full banned list with examples
 │   ├── colour-palettes.md           Conservative palettes when no system exists
 │   └── stack-recipes.md             Tested stack compositions and selection rules
-├── site/                            Live comparison, screenshots and interactive mock app
 ├── examples/
 │   ├── before-after.html            Browser-openable before/after demo
 │   ├── recent-work.md               Real WrenLore and DoubleMint implementation notes

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://no-slop-ui.dev/sitemap.xml

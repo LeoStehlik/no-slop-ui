@@ -1,3 +1,0 @@
-{
-  "prompt": "Can a reviewer identify the blocked release, its owner and the reason? Review the current screen before editing. Point to the exact label, row or interaction that answers each part. List anything missing. Keep the existing design system, data, filters and permissions. Propose the smallest fix, then wait for approval. After editing, compare the same records at 1280 × 800 and 390 × 820. Test a long name, zero results and a failed request. Include screenshots if you can run the app. State which checks you could not perform."
-}

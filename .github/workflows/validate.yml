@@ -14,5 +14,11 @@ jobs:
           python-version: "3.11"
       - name: Validate skill repo
         run: python3 scripts/validate_skill_repo.py
-      - name: Check published examples and sitemap
-        run: python3 web/build.py --check
+      - name: Keep the installable skill separate from the website
+        run: |
+          for path in site web deploy; do
+            if [ -e "$path" ]; then
+              echo "Unexpected website directory in the skill package ($path)"
+              exit 1
+            fi
+          done
