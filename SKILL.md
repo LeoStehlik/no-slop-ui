@@ -1,8 +1,8 @@
 ---
 name: no-slop-ui
-description: "Build or review frontend UI for clean, restrained, human-designed interfaces without generic AI visual patterns."
+description: "Frontend design and UI review for coding agents. Build or audit dashboards, forms and tables for responsive layout, readable hierarchy and missing states. Avoid generic AI slop while respecting the existing design system."
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 # No Slop UI
 
