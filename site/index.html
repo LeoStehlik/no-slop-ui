@@ -126,12 +126,19 @@ h1{margin-top:0;font-size:clamp(26px,3vw,36px);text-wrap:balance}
 #controls[hidden]{display:none}
 }
 @media(max-width:370px){.choice a{font-size:12px}.choice{gap:0 6px}}
+.links{gap:10px}
+.links .star{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #bec9c5;border-radius:6px;line-height:20px;background:#fff;white-space:nowrap}
+.links .star:hover{background:#edf1ef;text-decoration:none}
+#stars{border-left:1px solid var(--line);padding-left:9px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.star-detail{display:none}.links .star{padding:6px 8px;gap:5px}.links{gap:6px}#stars{padding-left:6px}}
+@media(max-width:455px){.install-detail{display:none}.links .star,.links .action{padding:6px;font-size:13px}.brand{font-size:16px;gap:5px}header{gap:6px}}
+@media(max-width:370px){.brand svg{display:none}.links .star,.links .action{font-size:12px;padding:6px 5px}.brand{font-size:15px}.links .star{gap:3px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#192b28"/><path d="M6 22L15 10M16 22L25 10" stroke="white" stroke-width="4"/></svg>No Slop UI</div>
-  <nav class="links" aria-label="Project"><a href="https://github.com/LeoStehlik/no-slop-ui">GitHub</a><a href="#install" class="action">Install skill</a></nav>
+  <nav class="links" aria-label="Project"><a class="star" href="https://github.com/LeoStehlik/no-slop-ui" target="_blank" rel="noopener" aria-label="Star No Slop UI on GitHub"><span aria-hidden="true">★</span><span><span class="star-detail">Star on </span>GitHub</span><span id="stars" hidden></span></a><a href="#install" class="action">Install<span class="install-detail"> skill</span></a></nav>
 </header>
 <main>
 <div class="controls" hidden id="controls">
@@ -231,6 +238,21 @@ h1{margin-top:0;font-size:clamp(26px,3vw,36px);text-wrap:balance}
 </template>
 <script>
 const byId = id => document.getElementById(id)
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  fetch('./stars.json').then(response=>{
+    if (!response.ok) throw new Error('Count unavailable')
+    return response.json()
+  }).then(({stars,checked})=>{
+    const age = Date.now()/1000 - checked
+    if (!Number.isSafeInteger(stars) || stars < 0 || !Number.isSafeInteger(checked) || age < -300 || age > 86400) return
+    const label = stars.toLocaleString('en') + (stars===1 ? ' GitHub star' : ' GitHub stars')
+    const count = byId('stars')
+    count.textContent = stars.toLocaleString('en', {notation:stars>9999?'compact':'standard'})
+    count.title = label
+    count.closest('a').setAttribute('aria-label','Star No Slop UI on GitHub, ' + label)
+    count.hidden = false
+  }).catch(()=>{}) // A static copy or a failed refresh still has the GitHub link.
+}
 const fields = ['question','before','after','problem','fix','prompt'].map(byId)
 const releasePrompt = byId('prompt').textContent
 const dashboard = fields.map(el => el.innerHTML)
