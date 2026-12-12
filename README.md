@@ -6,11 +6,13 @@
 
 Use `no-slop-ui` to catch generic AI slop in dashboards, forms and tables. It gives your coding agent concrete design rules and a checklist to show whether the screen works for the person using it.
 
+**[Try the live dashboard](https://no-slop-ui.dev/)** · [Invite form](https://no-slop-ui.dev/#invite) · [Empty state](https://no-slop-ui.dev/#empty) · [Install](#install-the-skill)
+
 ## Before and after
 
 Which review is blocked, and who owns it? Try answering that from each dashboard.
 
-![Before and after dashboard review](assets/no-slop-ui-before-after.svg)
+[![Before and after dashboard review](assets/no-slop-ui-before-after.svg)](https://no-slop-ui.dev/#dashboard)
 
 [Read the design decisions and checklist verdict](docs/conversion-proof.md).
 
