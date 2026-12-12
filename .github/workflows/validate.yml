@@ -14,3 +14,5 @@ jobs:
           python-version: "3.11"
       - name: Validate skill repo
         run: python3 scripts/validate_skill_repo.py
+      - name: Check published examples and sitemap
+        run: python3 web/build.py --check

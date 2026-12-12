@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to fix generic AI-generated UI in Claude Code and Codex</title>
+<meta name="description" content="Use this UI review prompt and worked example to fix AI slop in a dashboard. Compare screenshots, test real tasks and check mobile layouts before shipping.">
+<link rel="canonical" href="https://no-slop-ui.dev/fix-ai-generated-ui/">
+<meta property="og:url" content="https://no-slop-ui.dev/fix-ai-generated-ui/">
+<meta property="og:image" content="https://no-slop-ui.dev/comparison.png">
+<meta property="og:image:alt" content="The release queue before and after a UI review.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="No Slop UI">
+<meta property="og:title" content="How to fix generic AI-generated UI in Claude Code and Codex">
+<meta property="og:description" content="Use this UI review prompt and worked example to fix AI slop in a dashboard. Compare screenshots, test real tasks and check mobile layouts before shipping.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "How to fix generic AI-generated UI in Claude Code and Codex", "description": "Use this UI review prompt and worked example to fix AI slop in a dashboard. Compare screenshots, test real tasks and check mobile layouts before shipping.", "url": "https://no-slop-ui.dev/fix-ai-generated-ui/", "isPartOf": {"@type": "WebSite", "name": "No Slop UI", "url": "https://no-slop-ui.dev/"}}]}</script>
+<script defer src="/site.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#192b28"/><path d="M6 22L15 10M16 22L25 10" stroke="white" stroke-width="4"/></svg>No Slop UI</a>
+  <nav class="links" aria-label="Project"><a class="star" href="https://github.com/LeoStehlik/no-slop-ui" target="_blank" rel="noopener" aria-label="Star No Slop UI on GitHub"><span aria-hidden="true">★</span><span><span class="star-detail">Star on </span>GitHub</span><span id="stars" hidden></span></a><a href="#install" class="action">Install<span class="install-detail"> skill</span></a></nav>
+</header>
+<main>
+<div class="controls" id="controls">
+<nav class="choice" aria-label="Compare examples"><a href="/">Release queue</a><a href="/dashboard-ui-review/">Dashboard</a><a href="/invite-form-design/">Invite form</a><a href="/empty-state-design/">Empty state</a></nav>
+<button type="button" aria-live="polite" class="copy" hidden title="Copy example link" data-copy="link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Copy example link</span></button>
+</div>
+<article class="guide">
+<h1>How to fix generic AI-generated UI in Claude Code and Codex</h1>
+<p>When your agent gives you a dashboard full of polished cards, give it one question a user must be able to answer. In our release queue, that question is <strong>“Which release is blocked, who owns it, and why?”</strong></p>
+<a href="/"><img src="/comparison.png" width="1200" height="630" alt="The same eight releases shown as three complete cards in the first viewport and eight table rows in the redesign."></a>
+<p>The <a href="/queue.html?before">first draft</a> already says one release is blocked. Removing the gradient would leave the reviewer with the same problem. The name of the release, its owner and the reason are still out of sight.</p>
+<h2>Give your agent a test it can run</h2>
+<ol>
+<li><strong>Freeze the inputs.</strong> Use the same records, permissions and viewport for both versions. Our example keeps eight releases in the same order. The blocked release is fifth.</li>
+<li><strong>Pick the smallest useful change.</strong> Put status and owner beside the release title. Use the space above the fold for the queue. Open the blocked item’s details alongside it on desktop.</li>
+<li><strong>Check the phone layout separately.</strong> At 390 pixels wide, stack the owner below the title. Keep status visible. Select the row and check the reason is reachable without horizontal scrolling.</li>
+</ol>
+<p><a href="/queue.html">Try the redesigned queue</a>. Search for Maya, then search for a name that isn’t there. Clear the filter. All eight records should come back. If a prettier version loses the filter or changes the results, send it back.</p>
+<h2>Run a UI review without installing a skill</h2>
+<p>Open the relevant component in your coding project. Give Claude Code, Codex or Cursor a screenshot and the task you want someone to complete. Paste the prompt below. Replace the first sentence with the question your own screen must answer.</p>
+</article>
+
+<section class="panel">
+<div class="line"><h2>Try it on your own UI</h2><button type="button" aria-live="polite" data-copy="prompt" hidden>Copy prompt</button></div>
+<pre id="prompt">Can a reviewer identify the blocked release, its owner and the reason? Review the current screen before editing. Point to the exact label, row or interaction that answers each part. List anything missing. Keep the existing design system, data, filters and permissions. Propose the smallest fix, then wait for approval. After editing, compare the same records at 1280 × 800 and 390 × 820. Test a long name, zero results and a failed request. Include screenshots if you can run the app. State which checks you could not perform.</pre>
+
+</section>
+<div class="guide">
+<h2>What counts as a pass?</h2>
+<p>A reviewer can find the release and its owner, open the reason, narrow the list and get back to the full queue. Check that behavior with the keyboard as well as a pointer. Compare the result against the <a href="https://github.com/LeoStehlik/no-slop-ui/blob/master/examples/review-checklist.md">full review checklist</a>.</p>
+<p>Use a different question for a different screen. For an <a href="/invite-form-design/">invite form</a>, ask what access the recipient gets. For an <a href="/empty-state-design/">empty state</a>, ask how someone can tell whether a filter hid the results. For a <a href="/dashboard-ui-review/">dashboard</a>, ask which decision each number supports.</p>
+</div>
+
+<section id="install" class="panel">
+<h2>Install No Slop UI</h2>
+<p>Read the <a href="https://github.com/LeoStehlik/no-slop-ui/blob/master/SKILL.md">skill rules</a> or use the <a href="https://github.com/LeoStehlik/no-slop-ui/blob/master/examples/review-checklist.md">review checklist</a> on its own.</p>
+<details open><summary>Codex, Claude Code and other skills.sh agents</summary>
+<p>Requires Node.js 22.20 or newer. Run in your project directory.</p>
+<pre id="skills">npx skills@1.10.1 add https://github.com/LeoStehlik/no-slop-ui --skill no-slop-ui</pre>
+<button type="button" aria-live="polite" data-copy="skills" hidden>Copy command</button><a href="https://www.skills.sh/leostehlik/no-slop-ui/no-slop-ui">View on skills.sh</a></details>
+<details><summary>OpenClaw</summary>
+<pre id="claw">openclaw skills install @leostehlik/no-slop-ui</pre>
+<button type="button" aria-live="polite" data-copy="claw" hidden>Copy command</button><a href="https://clawhub.ai/leostehlik/skills/no-slop-ui">View on ClawHub</a></details>
+</section>
+
+</main>
+<footer><span>By <a href="https://github.com/LeoStehlik">Leo Stehlik</a> · MIT · <a href="https://github.com/LeoStehlik/no-slop-ui">Star on GitHub</a></span><a href="https://github.com/LeoStehlik/no-slop-ui/tree/master/site">Demo source</a></footer>

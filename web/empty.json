@@ -1,0 +1,9 @@
+{
+  "heading": "Is the queue empty, or is a filter hiding items?",
+  "before": "<div class=\"glass\"><small>INBOX ZERO</small><h3>You’re all caught up!</h3><p>Take a moment to celebrate your progress.</p></div>",
+  "after": "<div><div class=\"line\"><h3>Review queue</h3><small>0 of 12 items</small></div><hr style=\"border:0;border-top:1px solid #dae1e2;margin:16px 0\"><h3>No blocked reviews</h3><p>All 12 reviews are hidden by the “Blocked” filter.</p><span class=\"fake\">Clear filter</span></div>",
+  "problem": "A success message makes an empty search result look like the end of the workday.",
+  "fix": "There are 12 reviews. Naming the active filter tells the reviewer how to see them again.",
+  "prompt": "Review the empty states on this screen. Distinguish an empty dataset, a filter with no matches and a failed request. For each, show what happened and one useful next action. Use real counts only when the data supports them.",
+  "intro": "An empty table can mean there is no work, the current filter hides every row, or the request failed. The next action depends on which one happened."
+}

@@ -3,151 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>No Slop UI — Before and after UI reviews for AI coding agents</title>
-<meta name="description" content="Compare a release queue, dashboard, invite form and empty state before and after a UI review. Copy the review prompt or install the free No Slop UI skill for coding agents.">
+<title>No Slop UI — Frontend design skill for Claude Code and Codex</title>
+<meta name="description" content="Fix generic AI-generated UI with a free design skill. Compare the same working app before and after a review, then copy the prompt or install No Slop UI.">
 <link rel="canonical" href="https://no-slop-ui.dev/">
 <meta property="og:url" content="https://no-slop-ui.dev/">
 <meta property="og:image" content="https://no-slop-ui.dev/comparison.png">
-<meta property="og:image:alt" content="Relay release queue before and after a UI review, with the blocked release and its owner visible.">
+<meta property="og:image:alt" content="The release queue before and after a UI review.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:title" content="No Slop UI — Can you find the blocked release?">
-<meta property="og:description" content="Four before-and-after examples and a frontend review prompt for your coding agent.">
+<meta property="og:site_name" content="No Slop UI">
+<meta property="og:title" content="No Slop UI — Frontend design skill for Claude Code and Codex">
+<meta property="og:description" content="Fix generic AI-generated UI with a free design skill. Compare the same working app before and after a review, then copy the prompt or install No Slop UI.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c2526'/%3E%3Cpath d='M6 22L15 10M16 22L25 10' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
-<style>
-*{box-sizing:border-box}
-:root{color:#182323;background:#f8f9f7;font:16px/1.5 system-ui,-apple-system,sans-serif;--line:#cdd4d1;--muted:#51615e;--green:#006451}
-body,h1,h2,h3,p,pre{margin:0}
-body{max-width:1184px;margin:auto;padding:0 32px}
-a{color:var(--green);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-button{color:inherit;cursor:pointer;background:white;font:inherit}
-button,a{touch-action:manipulation}
-:focus-visible{outline:3px solid #1972c7;outline-offset:3px}
-header,footer,.line,.brand,.links,.controls,.choice,.marker{display:flex;align-items:center;gap:12px}
-header,footer,.line,.controls{justify-content:space-between}
-header{height:74px;border-bottom:1px solid var(--line)}
-.brand{font-size:20px;letter-spacing:-.7px;font-weight:720;gap:9px}
-.links{gap:22px}
-.links a,button,.action{font-weight:600;font-size:14px}
-.links a{text-decoration:none;color:inherit}
-.links a:hover{text-decoration:underline}
-.links .action,.action,button{padding:9px 14px;border:1px solid var(--line);border-radius:6px;line-height:20px}
-.links .action,.action{background:var(--green);color:white;border-color:var(--green);text-decoration:none}
-button:hover{background:#edf1ef}
-.action:hover,.links .action:hover{background:#004b3d;text-decoration:none}
-main{padding-top:32px}
-.controls{flex-wrap:wrap;gap:16px}
-.choice{gap:0;flex-wrap:wrap}
-.choice a{font-size:15px;color:var(--muted);text-decoration:none;font-weight:600;padding:10px 0 8px;margin-right:24px;border-bottom:3px solid transparent}
-.choice a:hover{color:#142724}
-.choice [aria-current]{color:var(--green);border-color:var(--green)}
-.copy{display:inline-flex;align-items:center;gap:7px}
-h1{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.04em;margin:26px 0 10px}
-.intro{color:var(--muted);max-width:760px;text-wrap:pretty}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
-figure{margin:0;background:white;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.marker{font-size:14px;justify-content:space-between;padding:12px 18px;font-weight:650;border-bottom:1px solid var(--line)}
-.marker span{font-weight:450;color:var(--muted)}
-.mock{min-height:294px;display:grid;align-content:center;flex:1;padding:28px}
-.bad{background:radial-gradient(ellipse at 92% 105%,#bc67ed,transparent 52%),radial-gradient(ellipse at 2% 2%,#6374ed,transparent 58%),#25154b;color:white;text-align:center}
-.glass{background:#ffffff1a;border:1px solid #ffffff50;box-shadow:0 16px 42px #24124640;padding:24px 20px;border-radius:26px}
-.glass small{font-size:10px;letter-spacing:2px;font-weight:700}
-.glass h3{margin:8px 0;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-1px}
-.glass p{font-size:14px;color:#f2effe}
-.metrics{display:flex;gap:10px;margin-top:22px}
-.metrics div{flex:1;background:#ffffff1c;border-radius:16px;font-size:12px;padding:12px 4px}
-.metrics b{display:block;font-size:22px;font-weight:650}
-.good{font-size:14px;color:#222b32}
-.good h3{font-size:20px;letter-spacing:-.5px}
-.good small,.good p{color:#526067;font-size:14px}
-table{width:100%;border-collapse:collapse;line-height:1.35;margin-top:16px}
-th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #dae1e2;overflow-wrap:anywhere}
-th{background:#f3f5f6;color:#415052;font-size:12px;font-weight:600}
-.blocked{color:#a52c17;font-weight:650}
-figcaption{border-top:1px solid var(--line);color:#384743;font-size:15px;line-height:1.5;padding:16px 20px;min-height:78px;text-wrap:pretty}
-.panel{padding:24px 0;border-top:1px solid var(--line);margin-top:32px}
-h2{font-size:21px;letter-spacing:-.6px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;font:14px/1.65 ui-monospace,monospace}
-.panel p{margin:8px 0 14px;color:var(--muted)}
-details{padding:14px 0;border-top:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600}
-details a{font-size:14px}
-details button{margin-top:14px;margin-right:12px}
-footer{padding:18px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);flex-wrap:wrap}
-footer a{color:inherit}
-.field,.role{display:block;border:1px solid #b6c1c3;border-radius:6px;padding:8px 12px;margin:6px 0 12px}
-.fake{display:inline-block;margin-top:16px;background:white;color:#39277b;padding:9px 22px;border-radius:24px;font-weight:700;font-size:14px}
-.good .fake{background:#19553f;color:white;border-radius:6px}
-.good h3+p{margin-top:8px}
-.good p+b{display:block;margin-top:16px}
-[hidden]{display:none}
-@media(max-width:940px){.mock{padding:16px}.glass{padding:18px 10px}.pair{gap:14px}body{padding:0 20px}th,td{padding:10px 5px}}
-@media(max-width:780px){.pair{grid-template-columns:1fr}body{max-width:640px}.mock{min-height:246px}figcaption{min-height:0}main{padding-top:18px}h1{margin-top:20px}.links{gap:12px}}
-@media(max-width:540px){body{padding:0 14px}.links .action{padding:6px 10px}.brand{font-size:17px;gap:6px}.brand svg{width:22px}.choice{width:100%;justify-content:space-between}.choice a{margin:0;font-size:14px}.copy{padding:6px 10px}.controls{gap:12px}.mock{padding:12px}.good{font-size:13px}.good small{font-size:12px}.marker,figcaption{padding:12px}.panel .line{flex-wrap:wrap}header{height:62px}.metrics{gap:6px}.metrics b{font-size:19px}}
-.intro{max-width:none}
-#controls{margin-bottom:20px}
-main{padding-top:18px}
-h1{margin-top:0;font-size:clamp(26px,3vw,36px);text-wrap:balance}
-.exchange,.switches,.switches div,.notes,.projects{display:flex;align-items:center;gap:12px}
-.exchange{justify-content:space-between;margin:20px 0 12px;flex-wrap:wrap}
-.switches div{gap:0;border:1px solid #c1ccc8;background:white;border-radius:6px;overflow:hidden}
-.switches button{border:0;border-radius:0;padding:7px 14px}
-.switches button:focus-visible{outline-offset:-3px}
-.switches button[aria-pressed=true]{background:#203734;color:white}
-.exchange a{font-size:14px;font-weight:600}
-.stage{position:relative;max-width:100%;margin:auto;border:1px solid #b9c4c0;border-radius:8px;overflow:hidden;--pct:39%;background:#fff;isolation:isolate}
-.stage img{display:block;width:100%;height:auto}
-.stage.phone{max-width:392px}
-.stage #first{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
-#divider{position:absolute;top:0;bottom:0;left:var(--pct);width:3px;transform:translateX(-50%);background:white;box-shadow:0 0 0 1px #0f332975;pointer-events:none}
-#divider svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 3px #16292040)}
-#split{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
-.stage:focus-within{outline:3px solid #1972c7;outline-offset:3px}
-.notes{align-items:flex-start;gap:30px;font-size:15px;line-height:1.55;margin-top:16px}
-.notes p,.projects a{flex:1}
-.notes p{color:#42524e}
-.notes b{color:#162522}
-.projects{align-items:flex-start;gap:20px;margin-top:16px}
-.projects img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
-.projects a{font-weight:600}
-#releaseDemo+.panel{margin-top:24px}
-@media(max-width:740px){.choice a{margin-right:14px}.controls{gap:6px}.switches{justify-content:space-between}.switches button{padding:7px 10px}.notes,.projects{display:grid;gap:14px}.exchange{gap:10px}.exchange a{font-size:13px}.exchange .switches{width:100%}}
-@media(max-width:540px){.choice{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}.choice a{margin:0;font-size:14px;padding:6px 0}.controls{row-gap:12px}.switches button{font-size:13px;padding:6px 9px}.switches{gap:4px}#controls{margin-bottom:16px}.intro{font-size:15px}.stage.desktop img{min-height:0}}
-@media(max-width:370px){.switches button{font-size:12px;padding:6px}.switches{gap:4px}}
-@media(max-width:540px){
-#controls{display:grid;grid-template-columns:1fr 40px;gap:14px}
-.choice a{font-size:13px;white-space:nowrap}
-.copy{padding:10px;justify-content:center}
-.copy span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.copy.done{background:var(--green);color:white}
-#controls[hidden]{display:none}
-}
-@media(max-width:370px){.choice a{font-size:12px}.choice{gap:0 6px}}
-.links{gap:10px}
-.links .star{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #bec9c5;border-radius:6px;line-height:20px;background:#fff;white-space:nowrap}
-.links .star:hover{background:#edf1ef;text-decoration:none}
-#stars{border-left:1px solid var(--line);padding-left:9px;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.star-detail{display:none}.links .star{padding:6px 8px;gap:5px}.links{gap:6px}#stars{padding-left:6px}}
-@media(max-width:455px){.install-detail{display:none}.links .star,.links .action{padding:6px;font-size:13px}.brand{font-size:16px;gap:5px}header{gap:6px}}
-@media(max-width:370px){.brand svg{display:none}.links .star,.links .action{font-size:12px;padding:6px 5px}.brand{font-size:15px}.links .star{gap:3px}}
-</style>
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "No Slop UI", "url": "https://no-slop-ui.dev/"}, {"@type": "WebPage", "name": "No Slop UI — Frontend design skill for Claude Code and Codex", "description": "Fix generic AI-generated UI with a free design skill. Compare the same working app before and after a review, then copy the prompt or install No Slop UI.", "url": "https://no-slop-ui.dev/", "isPartOf": {"@type": "WebSite", "name": "No Slop UI", "url": "https://no-slop-ui.dev/"}}]}</script>
+<script>const oldLinks = {"#dashboard": "/dashboard-ui-review/", "#invite": "/invite-form-design/", "#empty": "/empty-state-design/"}
+if (oldLinks[location.hash]) location.replace(oldLinks[location.hash] + location.search)</script>
+<script defer src="/site.js"></script>
 </head>
 <body>
 <header>
-  <div class="brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#192b28"/><path d="M6 22L15 10M16 22L25 10" stroke="white" stroke-width="4"/></svg>No Slop UI</div>
+  <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#192b28"/><path d="M6 22L15 10M16 22L25 10" stroke="white" stroke-width="4"/></svg>No Slop UI</a>
   <nav class="links" aria-label="Project"><a class="star" href="https://github.com/LeoStehlik/no-slop-ui" target="_blank" rel="noopener" aria-label="Star No Slop UI on GitHub"><span aria-hidden="true">★</span><span><span class="star-detail">Star on </span>GitHub</span><span id="stars" hidden></span></a><a href="#install" class="action">Install<span class="install-detail"> skill</span></a></nav>
 </header>
 <main>
-<div class="controls" hidden id="controls">
-<nav class="choice" aria-label="Compare examples"><a href="#release" aria-current="true">Release queue</a><a href="#dashboard">Dashboard</a><a href="#invite">Invite form</a><a href="#empty">Empty state</a></nav>
-<button type="button" aria-live="polite" class="copy" title="Copy example link" data-copy="link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Copy example link</span></button>
+<div class="controls" id="controls">
+<nav class="choice" aria-label="Compare examples"><a href="/" aria-current="page">Release queue</a><a href="/dashboard-ui-review/">Dashboard</a><a href="/invite-form-design/">Invite form</a><a href="/empty-state-design/">Empty state</a></nav>
+<button type="button" aria-live="polite" class="copy" hidden title="Copy example link" data-copy="link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Copy example link</span></button>
 </div>
 <section id="releaseDemo">
 <h1>Which release is blocked, and who owns it?</h1>
-<p class="intro">Drag to compare the same mock app before and after a review with No Slop UI, an open-source skill for coding agents.</p>
+<p class="intro">No Slop UI is a free frontend design skill for Claude Code, Codex and other coding agents. Drag to compare the same mock app before and after a UI review.</p>
 <noscript><style>#divider,#first{display:none}.stage{max-width:100%}</style></noscript>
 <div class="exchange">
 <div class="switches" id="switches" hidden>
@@ -158,11 +47,11 @@ h1{margin-top:0;font-size:clamp(26px,3vw,36px);text-wrap:balance}
 <button data-size="1280">Desktop</button><button data-size="390">Phone</button>
 </div>
 </div>
-<div><a href="queue.html?before">Open first draft</a> &nbsp;·&nbsp; <a href="queue.html">Open redesign ↗</a></div>
+<div><a href="/queue.html?before">Open first draft</a> &nbsp;·&nbsp; <a href="/queue.html">Open redesign ↗</a></div>
 </div>
 <div class="stage" id="stage">
-<img id="last" src="after-1280.png" width="1280" height="800" alt="The redesigned queue shows all eight releases. Maya Chen owns the blocked audit log export.">
-<img id="first" src="before-1280.png" width="1280" height="800" alt="The first draft uses most of the viewport for a headline and three summary numbers.">
+<img id="last" src="/after-1280.png" srcset="/after-390.png 390w, /after-1280.png 1280w" sizes="(max-width: 660px) 390px, 1280px" width="1280" height="800" alt="The redesigned queue shows all eight releases. Maya Chen owns the blocked audit log export.">
+<img id="first" src="/before-1280.png" srcset="/before-390.png 390w, /before-1280.png 1280w" sizes="(max-width: 660px) 390px, 1280px" width="1280" height="800" alt="The first draft uses most of the viewport for a headline and three summary numbers.">
 <div id="divider"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#192b28" stroke="white" stroke-width="2"/><path d="M18 16l-6 6 6 6m8-12 6 6-6 6" fill="none" stroke="white" stroke-width="2"/></svg></div>
 <input type="range" min="0" max="100" value="39" id="split" aria-label="Amount of the before screenshot shown" hidden>
 </div>
@@ -171,34 +60,13 @@ h1{margin-top:0;font-size:clamp(26px,3vw,36px);text-wrap:balance}
 <p><b>After.</b> All eight releases fit. The selected row shows Maya Chen owns the audit log export. The detail panel explains what Security needs before it can ship.</p>
 </div>
 </section>
-<section aria-live="polite" id="compact" hidden>
-<h1 id="question">Which review is blocked, and who owns it?</h1>
-<p class="intro">Try answering from each screen. These examples show how No Slop UI, an open-source skill for coding agents, guides a frontend review.</p>
-<div class="pair">
-<figure>
-<div class="marker">Before<span>First draft</span></div>
-<div class="mock bad" id="before">
-<div class="glass"><small>OPERATIONS HUB</small><h3>Workflow at a glance</h3><p>Your team’s progress, all in one place.</p>
-<div class="metrics"><div><b>98%</b>Efficiency</div><div><b>42k</b>Events</div><div><b>7.3×</b>Growth</div></div></div>
-</div>
-<figcaption id="problem">The numbers look precise, but none of them tells a reviewer where to start.</figcaption>
-</figure>
-<figure>
-<div class="marker">After<span>With No Slop UI</span></div>
-<div class="mock good" id="after">
-<div><div class="line"><h3>Review queue</h3><small>3 items</small></div>
-<table aria-label="Review queue"><thead><tr><th>Item</th><th>Status</th><th>Owner</th></tr></thead>
-<tbody><tr><td>API provider</td><td>In review</td><td>Admin</td></tr><tr><td>Model routing</td><td>Ready</td><td>Platform</td></tr><tr><td>Audit log copy</td><td class="blocked">Blocked</td><td>Security</td></tr></tbody></table></div>
-</div>
-<figcaption id="fix">Security owns the blocked audit log copy. Keeping the status and owner on the same row makes that easy to see.</figcaption>
-</figure>
-</div>
-</section>
+
 <section class="panel">
 <div class="line"><h2>Try it on your own UI</h2><button type="button" aria-live="polite" data-copy="prompt" hidden>Copy prompt</button></div>
-<pre id="shortPrompt" hidden>Review this dashboard. What decision does the user need to make? Replace any metric that gets in the way with the data needed to make that decision. Keep the existing design system. Check the result at phone, tablet and desktop widths.</pre>
 <pre id="prompt">Review this release queue. Keep the same data and filters. Make the blocked release, its owner and the reason visible together on desktop. On mobile, keep the status and owner together and open details on selection. Show screenshots at 1280 × 800 and 390 × 820.</pre>
+<a class="guide-link" href="/fix-ai-generated-ui/">How to fix generic AI-generated UI in Claude Code and Codex →</a>
 </section>
+
 <section id="install" class="panel">
 <h2>Install No Slop UI</h2>
 <p>Read the <a href="https://github.com/LeoStehlik/no-slop-ui/blob/master/SKILL.md">skill rules</a> or use the <a href="https://github.com/LeoStehlik/no-slop-ui/blob/master/examples/review-checklist.md">review checklist</a> on its own.</p>
@@ -214,119 +82,10 @@ h1{margin-top:0;font-size:clamp(26px,3vw,36px);text-wrap:balance}
 <h2>Shipped interfaces</h2>
 <p>See how the same rules work in a wiki and a mining pool dashboard. <a href="https://github.com/LeoStehlik/no-slop-ui/blob/master/examples/recent-work.md">Read the design decisions</a>.</p>
 <div class="projects">
-<a href="https://wrenlore.com/demo/?ref=no-slop-ui"><img loading="lazy" src="wiki.jpg" alt="WrenLore wiki editor with page navigation and a document open">Try WrenLore ↗</a>
-<a href="https://pool.derogold.online/"><img loading="lazy" src="pool.png" alt="DoubleMint pool dashboard with network, hashrate and block data">Explore DoubleMint ↗</a>
+<a href="https://wrenlore.com/demo/?ref=no-slop-ui"><img loading="lazy" src="/wiki.jpg" alt="WrenLore wiki editor with page navigation and a document open">Try WrenLore ↗</a>
+<a href="https://pool.derogold.online/"><img loading="lazy" src="/pool.png" alt="DoubleMint pool dashboard with network, hashrate and block data">Explore DoubleMint ↗</a>
 </div>
 </section>
+
 </main>
 <footer><span>By <a href="https://github.com/LeoStehlik">Leo Stehlik</a> · MIT · <a href="https://github.com/LeoStehlik/no-slop-ui">Star on GitHub</a></span><a href="https://github.com/LeoStehlik/no-slop-ui/tree/master/site">Demo source</a></footer>
-<template id="invite-example">
-<h1>Can this person edit the workspace?</h1>
-<div class="glass"><small>TEAM SPACE</small><h3>Grow your team</h3><p>alex@example.org</p><span class="fake">Send invite ✦</span></div>
-<div><h3>Invite to Engineering</h3><p>alex@example.org</p><b>Workspace role</b><span class="field">Viewer</span><p>Can read pages and comments. Cannot edit or invite others.</p><span class="fake">Invite as viewer</span></div>
-<p>The action sends an invite without saying which workspace or permissions it grants.</p>
-<p>The invite names the workspace and role. Alex can read pages but cannot edit them.</p>
-<pre>Review this invite form. Can I tell which workspace, person and permissions the action affects before I send it? Make those consequences visible. Preserve the existing permission model and check long addresses on mobile.</pre>
-</template>
-<template id="empty-example">
-<h1>Is the queue empty, or is a filter hiding items?</h1>
-<div class="glass"><small>INBOX ZERO</small><h3>You’re all caught up!</h3><p>Take a moment to celebrate your progress.</p></div>
-<div><div class="line"><h3>Review queue</h3><small>0 of 12 items</small></div><hr style="border:0;border-top:1px solid #dae1e2;margin:16px 0"><h3>No blocked reviews</h3><p>All 12 reviews are hidden by the “Blocked” filter.</p><span class="fake">Clear filter</span></div>
-<p>A success message makes an empty search result look like the end of the workday.</p>
-<p>There are 12 reviews. Naming the active filter tells the reviewer how to see them again.</p>
-<pre>Review the empty states on this screen. Distinguish an empty dataset, a filter with no matches and a failed request. For each, show what happened and one useful next action. Use real counts only when the data supports them.</pre>
-</template>
-<script>
-const byId = id => document.getElementById(id)
-if (location.protocol === 'https:' || location.protocol === 'http:') {
-  fetch('./stars.json').then(response=>{
-    if (!response.ok) throw new Error('Count unavailable')
-    return response.json()
-  }).then(({stars,checked})=>{
-    const age = Date.now()/1000 - checked
-    if (!Number.isSafeInteger(stars) || stars < 0 || !Number.isSafeInteger(checked) || age < -300 || age > 86400) return
-    const label = stars.toLocaleString('en') + (stars===1 ? ' GitHub star' : ' GitHub stars')
-    const count = byId('stars')
-    count.textContent = stars.toLocaleString('en', {notation:stars>9999?'compact':'standard'})
-    count.title = label
-    count.closest('a').setAttribute('aria-label','Star No Slop UI on GitHub, ' + label)
-    count.hidden = false
-  }).catch(()=>{}) // A static copy or a failed refresh still has the GitHub link.
-}
-const fields = ['question','before','after','problem','fix','prompt'].map(byId)
-const releasePrompt = byId('prompt').textContent
-const dashboard = fields.map(el => el.innerHTML)
-dashboard[5] = byId('shortPrompt').textContent
-const links = [...document.querySelectorAll('.choice a')]
-let active = 'release'
-function showExample(){
-  const requested = location.hash.slice(1) || 'release'
-  if (!links.some(a => a.hash === '#' + requested)) return
-  const full = requested === 'release'
-  byId('compact').hidden = full
-  byId('releaseDemo').hidden = !full
-  if (full) {
-    byId('prompt').textContent = releasePrompt
-  } else {
-    const parts = requested === 'dashboard' ? dashboard :
-    [...byId(requested+'-example').content.children].map((el,i) => i===1 || i===2 ? el.outerHTML : el.innerHTML)
-    fields.forEach((field,i) => { field.innerHTML = parts[i] })
-  }
-  links.forEach(a => {
-    if (a.hash === '#' + requested) a.setAttribute('aria-current','true')
-    else a.removeAttribute('aria-current')
-  })
-  active = requested
-}
-function showSize(width) {
-  byId('stage').className = width === '390' ? 'stage phone' : 'stage desktop'
-  for (const [id,side] of [['first','before'],['last','after']]) {
-    const img = byId(id)
-    img.width = Number(width)
-    img.height = width === '390' ? 820 : 800
-    img.src = side + '-' + width + '.png'
-  }
-  document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===width)))
-}
-const split = byId('split')
-function compare(value) {
-  split.value = value
-  split.setAttribute('aria-valuetext',value+'% before, '+(100-value)+'% after')
-  byId('stage').style.setProperty('--pct',value+'%')
-  byId('divider').hidden = value==='0' || value==='100'
-  const mode = byId('divider').hidden ? value : '39'
-  document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===mode)))
-}
-split.addEventListener('input',()=>compare(split.value))
-document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>compare(b.dataset.show))
-document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>showSize(b.dataset.size))
-const narrow = matchMedia('(max-width: 660px)')
-const sizeForScreen = () => showSize(narrow.matches ? '390' : '1280')
-narrow.addEventListener('change',sizeForScreen)
-sizeForScreen()
-compare(split.value)
-byId('switches').hidden = false
-split.hidden = false
-byId('controls').hidden = false
-window.addEventListener('hashchange',showExample)
-showExample()
-for (const button of document.querySelectorAll('[data-copy]')) {
-  button.hidden = button.dataset.copy === 'link' && location.protocol === 'file:'
-  const label = button.querySelector('span') || button
-  const original = label.textContent
-  let timer
-  button.addEventListener('click',async () => {
-    const target = button.dataset.copy
-    const text = target === 'link' ? location.href.split(/[?#]/)[0] + '#' + active : byId(target).textContent.trim()
-    try {
-      await navigator.clipboard.writeText(text)
-      label.textContent = 'Copied'
-      button.classList.add('done')
-      clearTimeout(timer)
-      timer = setTimeout(() => { label.textContent = original; button.classList.remove('done') },1800)
-    } catch { window.prompt('Copy this text',text) }
-  })
-}
-</script>
-</body>
-</html>

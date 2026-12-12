@@ -6,7 +6,7 @@
 
 Use `no-slop-ui` to catch generic AI slop in dashboards, forms and tables. It gives your coding agent concrete design rules and a checklist to show whether the screen works for the person using it.
 
-**[Compare the release queue](https://no-slop-ui.dev/)** · [Dashboard](https://no-slop-ui.dev/#dashboard) · [Invite form](https://no-slop-ui.dev/#invite) · [Empty state](https://no-slop-ui.dev/#empty) · [Install](#install-the-skill)
+**[Compare the release queue](https://no-slop-ui.dev/)** · [Dashboard](https://no-slop-ui.dev/dashboard-ui-review/) · [Invite form](https://no-slop-ui.dev/invite-form-design/) · [Empty state](https://no-slop-ui.dev/empty-state-design/) · [Install](#install-the-skill)
 
 ## Before and after
 
@@ -14,9 +14,11 @@ Which release is blocked, and who owns it? Try the [first draft](https://no-slop
 
 [![Relay release queue mock app before and after UI review. Three complete cards versus eight rows and a detail panel.](site/comparison.png)](https://no-slop-ui.dev/)
 
-At 1280 × 800, the first draft shows three complete cards. The redesign shows all eight releases, the owner of the blocked one and the reason it is on hold. [Switch to Phone in the comparison](https://no-slop-ui.dev/#release) or [read the smaller dashboard walkthrough](docs/conversion-proof.md).
+At 1280 × 800, the first draft shows three complete cards. The redesign shows all eight releases, the owner of the blocked one and the reason it is on hold. [Switch to Phone in the comparison](https://no-slop-ui.dev/) or [read the smaller dashboard walkthrough](docs/conversion-proof.md).
 
 ## Try a UI review
+
+[How to fix generic AI-generated UI in Claude Code and Codex](https://no-slop-ui.dev/fix-ai-generated-ui/) walks through the same review with screenshots and a prompt you can use without installation.
 
 Pick a screen your agent has built. Give it [the rules](SKILL.md) and this prompt.
 
