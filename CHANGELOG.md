@@ -2,6 +2,9 @@
 
 ## Skill behaviour
 
+- Compare the same starting state and test the controls that demonstrate the change. The release queue review exposed a preselected answer. Thanks to [docheinestages](https://news.ycombinator.com/item?id=50869810) and [mkgiga](https://news.ycombinator.com/item?id=50872631) on HN for questioning what the example showed.
+- Recheck a useful visual cue or interaction after the next edit. The field guide keeps a walk selected across layouts. Inspired by [jjcm’s feedback on iteration](https://news.ycombinator.com/item?id=50873736) and [VladVladikoff on design direction](https://news.ycombinator.com/item?id=50872976) on HN.
+
 - Start with the task and a neighbouring screen. Reuse the product’s components and keep distinctive design choices that help the task. Ask when the missing decision would change the design. Inspired by [Brajeshwar](https://news.ycombinator.com/item?id=50872430), [jjcm](https://news.ycombinator.com/item?id=50870639) and [VladVladikoff](https://news.ycombinator.com/item?id=50872976) on HN.
 - Check what a heading, count or container adds before rewriting it. Keep useful distinctions like filtered results and access permissions. Thanks to [mkgiga](https://news.ycombinator.com/item?id=50872631), [alehlopeh](https://news.ycombinator.com/item?id=50871081), [docheinestages](https://news.ycombinator.com/item?id=50869810) and [snissn](https://news.ycombinator.com/item?id=50871444) on HN.
 - Check alignment in the rendered screen, follow theme preferences and test scrolling across interactive controls. Based on feedback from [VladVladikoff](https://news.ycombinator.com/item?id=50872976), [jasonm23](https://news.ycombinator.com/item?id=50872442) and [hashmap](https://news.ycombinator.com/item?id=50870880) on HN.

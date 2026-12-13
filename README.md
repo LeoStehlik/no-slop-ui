@@ -12,9 +12,11 @@ Use `no-slop-ui` to catch generic AI slop in dashboards, forms and tables. It gi
 
 Find the blocked release and its owner. Try the [first draft](https://no-slop-ui.dev/queue.html?before) and the [redesign](https://no-slop-ui.dev/queue.html) with the same eight sample releases.
 
-[![Relay release queue mock app before and after UI review. Three complete cards versus eight rows and a detail panel.](https://no-slop-ui.dev/comparison.png?v=3)](https://no-slop-ui.dev/compare/)
+[![Relay release queue mock app before and after UI review. Three complete cards versus eight rows with review notes.](https://no-slop-ui.dev/comparison.png?v=4)](https://no-slop-ui.dev/compare/)
 
-At 1280 × 800, the first draft shows three complete cards. The redesign shows all eight releases, the owner of the blocked one and the reason it is on hold. [Switch to Phone in the comparison](https://no-slop-ui.dev/compare/) or [read the smaller dashboard walkthrough](docs/conversion-proof.md).
+At 1280 × 800, the first draft shows three complete cards. The redesign shows all eight releases. Neither starts with a release selected. [See the original Show HN redesign and what changed](https://no-slop-ui.dev/hn-feedback/).
+
+For a different kind of task, [choose a walk in the Place17 field guide](https://no-slop-ui.dev/field-guide/). Try switching between the list and the map after selecting a route. These examples include human design decisions and edits.
 
 ## Try a UI review
 

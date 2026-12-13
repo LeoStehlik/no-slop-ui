@@ -5,7 +5,8 @@ Apply the checks relevant to this surface. Record untested behaviour separately.
 ## Product Fit
 
 - [ ] The design follows the product’s existing components and preserves cues that help people recognise and use it.
-- [ ] A comparison uses equivalent data and tasks. Changes to content, order or features are called out.
+- [ ] Both versions start with the same data, ordering, filters, selection, scroll position and viewport. State any deliberate difference and its effect on the task.
+- [ ] A previously approved visual cue or interaction survives the latest change. Check another state, such as a filter, a role change or a switch from map to list.
 - [ ] The first screen is the actual product experience, not a marketing hero unless the task explicitly asked for a landing page.
 - [ ] The layout helps the user's real workflow: scan, compare, edit, decide, or navigate.
 - [ ] The UI does not invent decorative metrics, charts, badges, or activity just to fill space.
@@ -22,6 +23,7 @@ Apply the checks relevant to this surface. Record untested behaviour separately.
 
 ## Components
 
+- [ ] Try the main action and a recovery path. Check the visible result and the underlying state. Simulated actions are labelled and have no external effects.
 - [ ] Buttons use familiar icons where appropriate and avoid pill styling by default.
 - [ ] Tables, forms, filters, tabs, and menus use normal product patterns rather than novelty styling.
 - [ ] Inputs have visible labels, ordinary borders, and predictable focus states.
