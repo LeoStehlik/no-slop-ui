@@ -10,9 +10,9 @@ Use `no-slop-ui` to catch generic AI slop in dashboards, forms and tables. It gi
 
 ## Before and after
 
-Which release is blocked, and who owns it? Try the [first draft](https://no-slop-ui.dev/queue.html?before) and the [redesign](https://no-slop-ui.dev/queue.html) with the same eight sample releases.
+Find the blocked release and its owner. Try the [first draft](https://no-slop-ui.dev/queue.html?before) and the [redesign](https://no-slop-ui.dev/queue.html) with the same eight sample releases.
 
-[![Relay release queue mock app before and after UI review. Three complete cards versus eight rows and a detail panel.](https://no-slop-ui.dev/comparison.png)](https://no-slop-ui.dev/compare/)
+[![Relay release queue mock app before and after UI review. Three complete cards versus eight rows and a detail panel.](https://no-slop-ui.dev/comparison.png?v=3)](https://no-slop-ui.dev/compare/)
 
 At 1280 × 800, the first draft shows three complete cards. The redesign shows all eight releases, the owner of the blocked one and the reason it is on hold. [Switch to Phone in the comparison](https://no-slop-ui.dev/compare/) or [read the smaller dashboard walkthrough](docs/conversion-proof.md).
 
@@ -134,9 +134,9 @@ no-slop-ui/
 │   └── README.md                    Example index
 ├── docs/
 │   ├── agent-snippets.md            Copy-paste setup snippets
-│   └── conversion-proof.md          v0.3 proof artifact and checklist verdict
+│   └── conversion-proof.md          Cards and rows walkthrough
 ├── assets/
-│   ├── no-slop-ui-before-after.svg  README proof image
+│   ├── no-slop-ui-before-after.svg  Static review queue comparison
 │   └── recent-work/                 Screenshots from shipped interfaces
 └── scripts/
     └── validate_skill_repo.py       Link and metadata validator
