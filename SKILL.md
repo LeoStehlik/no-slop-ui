@@ -33,7 +33,9 @@ Resolve ambiguity from the brief and code first. Ask one focused question when t
 
 - Try removing a subtitle, wrapper or repeated count before rewriting it. Keep it when removal loses a distinction, a necessary instruction, an accessible name or a recovery action. “All 8” can make a repeated total redundant. “2 of 8” can explain a filter.
 - Prefer a heading that names the task or result. A question belongs where the user actually answers it. Keep prompt fragments, implementation instructions and review notes out of visible copy.
-- Check the same task with the same records before and after. Preserve meaningful states, order and actions unless changing them is part of the task. Identify an improvement and what the user might lose.
+- Compare the same task from the same starting state. Match records, order, filters, selection, scroll position, viewport and theme where relevant. A release queue with the blocker already open cannot demonstrate how easily someone can find it. If a changed default is the point, disclose it and test both layouts from a neutral start too.
+- Exercise the action the design promises. If a control changes access, check that its explanation and confirmation agree with the new role. In a demo, simulate the outcome locally and label it. Keep static illustrations visibly separate from working controls.
+- On the next edit, revisit one earlier decision that matters to the user. Verify it still works across a second state or screen. If a map helps identify a walk, keep the same route selected when switching to the list. Ask only if the new requirement conflicts with an established choice and the brief does not resolve it.
 - Use [the review checklist](examples/review-checklist.md) for the applicable states. Report what you actually verified and any untested behaviour.
 
 ## Fallbacks for operational interfaces
