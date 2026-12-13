@@ -1,9 +1,11 @@
 # No Slop UI Review Checklist
 
-Use this as a quick proof pass after an agent generates or edits UI.
+Apply the checks relevant to this surface. Record untested behaviour separately. Use the visual defaults for operational screens where the project leaves the choice open.
 
 ## Product Fit
 
+- [ ] The design follows the product’s existing components and preserves cues that help people recognise and use it.
+- [ ] A comparison uses equivalent data and tasks. Changes to content, order or features are called out.
 - [ ] The first screen is the actual product experience, not a marketing hero unless the task explicitly asked for a landing page.
 - [ ] The layout helps the user's real workflow: scan, compare, edit, decide, or navigate.
 - [ ] The UI does not invent decorative metrics, charts, badges, or activity just to fill space.
@@ -14,7 +16,8 @@ Use this as a quick proof pass after an agent generates or edits UI.
 - [ ] Dashboards use dense, scannable structure instead of oversized decorative cards.
 - [ ] Sidebars and toolbars have stable dimensions and do not float inside decorative shells.
 - [ ] Cards are used only for repeated items, modals, or genuinely framed tools.
-- [ ] No card is nested inside another card.
+- [ ] Each nested group communicates a distinct scope or action.
+- [ ] Check the rendered rows with short and long labels. Status icons share an edge, initials sit centrally and text baselines line up.
 - [ ] Mobile and desktop views have explicit responsive constraints; text does not overlap or resize the layout awkwardly.
 
 ## Components
@@ -22,6 +25,7 @@ Use this as a quick proof pass after an agent generates or edits UI.
 - [ ] Buttons use familiar icons where appropriate and avoid pill styling by default.
 - [ ] Tables, forms, filters, tabs, and menus use normal product patterns rather than novelty styling.
 - [ ] Inputs have visible labels, ordinary borders, and predictable focus states.
+- [ ] A vertical swipe starting on a horizontal control still scrolls the page. Test intentional adjustment by touch and keyboard as well.
 - [ ] Loading, disabled, active, selected, empty, and error states preserve stable dimensions.
 
 ## Visual Style
@@ -29,7 +33,7 @@ Use this as a quick proof pass after an agent generates or edits UI.
 - [ ] No glassmorphism, decorative gradients, gradient text, glow, or floating background blobs.
 - [ ] Border radius stays restrained: usually 6-10px for controls and 8px or less for cards unless the existing design system says otherwise.
 - [ ] Typography uses clear hierarchy without hero-scale type inside compact UI surfaces.
-- [ ] The palette does not collapse into one hue family or generic dark-blue/purple AI styling.
+- [ ] Supported themes respect the user’s choice and system fallback. Text, controls and focus remain visible in each.
 - [ ] Shadows are subtle; no large blur shadows, coloured glow, or floating-panel drama.
 
 ## Motion
@@ -40,13 +44,15 @@ Use this as a quick proof pass after an agent generates or edits UI.
 
 ## Copy
 
-- [ ] Headings and labels are functional, not decorative.
+- [ ] The title describes the task or result. Questions ask for real input.
+- [ ] Remove prompt fragments, repeated headings and totals that add no information. Verify filtered, empty and failed states still make sense.
+- [ ] Required guidance, field labels, permissions, warnings and accessible names survive the edit.
 - [ ] No eyebrow-label plus headline pattern.
 - [ ] No vague SaaS filler such as clarity, command center, unlock productivity, seamless, or supercharge unless it is real product language.
 - [ ] Button text names the action and still fits at mobile widths.
 
 ## Verdict
 
-- **PASS:** No checklist section has more than one miss, and no hard visual ban is present.
-- **REVISE:** Two or more checks fail, or any hard-ban visual pattern appears.
-- **ESCALATE:** A no-slop rule conflicts with accessibility, product requirements, localization, security, or the existing design system. Preserve the higher-priority requirement and document the tradeoff.
+- **PASS** when the task works and the applicable checks have evidence.
+- **REVISE** when a relevant check fails or a critical interaction remains unverified. Name the smallest change or test needed.
+- **ESCALATE** only when a consequential product decision cannot be resolved from the brief or project. Ask about that decision and preserve existing behaviour in the meantime.

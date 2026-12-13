@@ -6,11 +6,9 @@ metadata:
 ---
 # No Slop UI
 
-You are building UI for a human audience. The goal is functional, honest, clean. Not impressive. Not dramatic. **Normal.**
+Design for the person using this product. Identify the decision or action the screen needs to support and preserve what already works.
 
-If a design decision feels like the easy AI default — it probably is. Pick the harder, cleaner option.
-
-Read `references/banned-patterns.md` for the full banned list before writing any UI code.
+Use [common pitfalls](references/banned-patterns.md) when reviewing operational UI.
 Read `references/colour-palettes.md` when you need to pick colours.
 Read `references/stack-recipes.md` when choosing a stack for a new interface or rebuilding an AI-looking one.
 
@@ -21,11 +19,27 @@ Use this skill only when the user explicitly asks for UI design, frontend implem
 
 Treat this skill as a visual-quality layer. It must not override product requirements, accessibility, security, localization, data correctness, or the repository's existing design system. If those conflict with a no-slop rule, preserve the user requirement and explain the tradeoff.
 
-## The Standard
+## Before choosing a layout
 
-Think **Linear. Raycast. Stripe. GitHub.** They don't try to grab attention. They just work.
+Look for an adjacent screen, the product's tokens, components, interaction patterns and actual data. Reuse those patterns. Extend an existing component locally if needed. Ask before changing a shared contract outside the task.
 
-**What normal looks like:**
+Choose a direction the user can recognise. A release manager comparing blockers needs aligned statuses and owners. An invitation needs the destination, role and consequences visible before sending. A shop might depend on its illustrated landscape and distinctive type. Keep those cues when improving the order flow.
+
+For a new product without a visual system, choose a concrete cue from the brief, audience or source material. Carry it through a second screen or state before treating it as a reusable pattern. For an illustrated food shop, a flavour illustration can connect the shelf to the item in the basket.
+
+Resolve ambiguity from the brief and code first. Ask one focused question when the answer would change the design, for example “Do operators compare many releases or investigate one at a time?” Otherwise proceed on the best evidence. Keep design reasoning out of the interface.
+
+## Review the result
+
+- Try removing a subtitle, wrapper or repeated count before rewriting it. Keep it when removal loses a distinction, a necessary instruction, an accessible name or a recovery action. “All 8” can make a repeated total redundant. “2 of 8” can explain a filter.
+- Prefer a heading that names the task or result. A question belongs where the user actually answers it. Keep prompt fragments, implementation instructions and review notes out of visible copy.
+- Check the same task with the same records before and after. Preserve meaningful states, order and actions unless changing them is part of the task. Identify an improvement and what the user might lose.
+- Use [the review checklist](examples/review-checklist.md) for the applicable states. Report what you actually verified and any untested behaviour.
+
+## Fallbacks for operational interfaces
+
+Use these defaults only where the product and brief leave a choice open.
+
 - Sidebar: 240–260px fixed, solid background, 1px border-right. No floating shells, no rounded outer corners.
 - Cards: 8–12px radius max, subtle 1px border, shadow max `0 2px 8px rgba(0,0,0,0.08)`. No glow, no float.
 - Buttons: solid fill or simple border, 6–10px radius max. No pills, no gradients.
@@ -38,7 +52,7 @@ Think **Linear. Raycast. Stripe. GitHub.** They don't try to grab attention. The
 
 ## Colour Priority
 
-1. **Use existing project colours first** — read the Tailwind config or CSS variables.
+1. Follow the project’s theme and tokens. Honour an explicit user choice before the system preference. For a new theme without an override, follow the system and check contrast in both modes.
 2. If no palette exists — pick from `references/colour-palettes.md`.
 3. Never invent random colour combinations.
 
@@ -75,7 +89,7 @@ When a new UI project starts (and the repo has no established component system),
 - Use CSS custom properties for theming
 - No external CDN dependencies unless absolutely necessary
 
-## Hard Rules
+## Operational UI pitfalls
 
 - No floating glassmorphism panels
 - No gradient backgrounds as decoration
@@ -92,8 +106,6 @@ When a new UI project starts (and the repo has no established component system),
 - No pill buttons everywhere
 - No dramatic box shadows (24px+ blur)
 - No mixed alignment (some left-aligned, some floating center)
-
-Full banned list with examples: `references/banned-patterns.md`
 
 ## Tooling scope
 
