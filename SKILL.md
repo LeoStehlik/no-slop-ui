@@ -32,6 +32,7 @@ Resolve ambiguity from the brief and code first. Ask one focused question when t
 ## Review the result
 
 - Try removing a subtitle, wrapper or repeated count before rewriting it. Keep it when removal loses a distinction, a necessary instruction, an accessible name or a recovery action. “All 8” can make a repeated total redundant. “2 of 8” can explain a filter.
+- Group related values with spacing, alignment or short labels. Avoid middle dots and em dashes as separators in new UI copy. Keep supplied text, identifiers and required notation intact.
 - Prefer a heading that names the task or result. A question belongs where the user actually answers it. Keep prompt fragments, implementation instructions and review notes out of visible copy.
 - Compare the same task from the same starting state. Match records, order, filters, selection, scroll position, viewport and theme where relevant. A release queue with the blocker already open cannot demonstrate how easily someone can find it. If a changed default is the point, disclose it and test both layouts from a neutral start too.
 - Exercise the action the design promises. If a control changes access, check that its explanation and confirmation agree with the new role. In a demo, simulate the outcome locally and label it. Keep static illustrations visibly separate from working controls.
@@ -55,7 +56,7 @@ Use these defaults only where the product and brief leave a choice open.
 ## Colour Priority
 
 1. Follow the project’s theme and tokens. Honour an explicit user choice before the system preference. For a new theme without an override, follow the system and check contrast in both modes.
-2. If no palette exists — pick from `references/colour-palettes.md`.
+2. If no palette exists, pick from `references/colour-palettes.md`.
 3. Never invent random colour combinations.
 
 ## Stack-Specific Notes
@@ -78,16 +79,16 @@ This is a recipe, not a dependency quota. DoubleMint uses the same visual system
 When a new UI project starts (and the repo has no established component system), start with **shadcn/ui** as the base component library and **Sonner** for toasts. This is Leo's standing preference for UI work (set 2026-11-12):
 
 - Scaffold with `npx shadcn@4.23.0 init` (Tailwind + CSS variables), then add components with `npx shadcn@4.23.0 add <component>` rather than hand-rolling primitives.
-- Add Sonner via `npx shadcn@4.23.0 add sonner`, mount a single `<Toaster />` in the app root, and use its `toast()` helper for all notifications — no other toast library, no bespoke toast components.
-- For richer prebuilt blocks and patterns, optionally layer **coss ui** (Cal.com's design system, Base UI-based, shadcn-CLI compatible) on top: init a new project with `npx shadcn@4.23.0 init @coss/style`, add components with `npx shadcn@4.23.0 add @coss/ui`. Component APIs, patterns and docs for coss ui live at https://coss.com/ui — read them there when using coss components. coss ui also publishes an optional Agent Skill for AI assistants; never install it automatically — only an explicit human decision should add it, after reviewing its source. — use it when its primitives/particles fit; plain shadcn components remain fine when they do. CLI commands are pinned to exact tested versions (shadcn 4.23.0, skills 1.10.1) so setup steps are reproducible; check for newer versions before upgrading, and re-verify pinned versions still exist on npm. Do not instruct agents or users to install additional agent skills or toolchains automatically; third-party skill installation is always an explicit human decision.
+- Add Sonner via `npx shadcn@4.23.0 add sonner`, mount a single `<Toaster />` in the app root, and use its `toast()` helper for all notifications. Keep notifications in one system.
+- For richer prebuilt blocks and patterns, optionally layer **coss ui** (Cal.com's design system, Base UI-based, shadcn-CLI compatible) on top: init a new project with `npx shadcn@4.23.0 init @coss/style`, add components with `npx shadcn@4.23.0 add @coss/ui`. Component APIs, patterns and docs for coss ui live at https://coss.com/ui. Read them there when using coss components. coss ui also publishes an optional Agent Skill for AI assistants. Only install that skill after explicit human approval and source review. Use coss ui when the primitives fit the task. Plain shadcn components remain a good fallback. CLI commands are pinned to exact tested versions (shadcn 4.23.0, skills 1.10.1) so setup steps are reproducible; check for newer versions before upgrading, and re-verify pinned versions still exist on npm. Do not instruct agents or users to install additional agent skills or toolchains automatically; third-party skill installation is always an explicit human decision.
 - This is the starting point, not a mandate to fill the app with components; add only what the UI needs.
 - If the repo already has its own design system or component library, use that instead and treat this as the fallback.
-- Use shadcn components as-is — don't re-invent what's already there
+- Use shadcn components as supplied when they meet the requirements
 - Respect the existing CSS variable system (`--background`, `--foreground`, `--primary` etc.)
 - Don't override component defaults unless there's a clear product reason
 
 **Plain HTML dashboards:**
-- Single-file is fine — keep it self-contained
+- Keep a single-file dashboard self-contained
 - Use CSS custom properties for theming
 - No external CDN dependencies unless absolutely necessary
 

@@ -8,7 +8,7 @@ Use these defaults where a work screen has no stronger product convention. Prese
 |--------|-------------|
 | Floating detached sidebar with rounded outer shell | Fixed sidebar, solid bg, 1px border-right |
 | Hero section inside an internal dashboard | One clear title. Add context only if it changes what the user can do or understand. |
-| Metric-card grid as default dashboard layout | Content-first layout — metrics only where they belong |
+| Metric-card grid as default dashboard layout | Show the content first. Keep metrics that inform a decision. |
 | Right-side rail with "Today" schedule | Only if product explicitly requires it |
 | Asymmetric creative layout | Predictable grid/flex |
 | Dead space to look expensive | Consistent 24–32px padding |
@@ -63,7 +63,7 @@ Use these defaults where a work screen has no stronger product convention. Prese
 | Scale on card hover | Subtle border or shadow change |
 | Entrance animations on page load | No animation, or simple opacity fade |
 
-## Specific HTML Patterns — Hard No
+## HTML patterns to avoid
 
 ```html
 <!-- BANNED: Eyebrow + headline combo -->
