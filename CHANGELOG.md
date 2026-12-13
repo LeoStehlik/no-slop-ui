@@ -1,3 +1,10 @@
+# Unreleased
+
+## Documentation and examples
+
+- Refresh the cached README image and give the reader a task. Thanks to [mkgiga on HN](https://news.ycombinator.com/item?id=50872631), [docheinestages on HN](https://news.ycombinator.com/item?id=50869810) and [snissn on HN](https://news.ycombinator.com/item?id=50871444).
+- Compare the same three reviews as cards and rows. Remove commentary inside the mock interface, the inactive button and the unsupported claim about conversion. Based on feedback from [alehlopeh on HN](https://news.ycombinator.com/item?id=50871081) and [mkgiga on HN](https://news.ycombinator.com/item?id=50872631).
+
 # 0.8.3
 
 - Move the website, templates and deployment files out of the skill repository. The README links to the live comparison. Skill instructions are unchanged.
