@@ -2,6 +2,7 @@
 
 ## Skill behaviour
 
+- Prefer layout and meaningful labels to strings of metadata separated by middle dots or em dashes. Apply that check to new UI copy and the README. Based on [vibebingo’s feedback on HN](https://news.ycombinator.com/item?id=50873607).
 - Compare the same starting state and test the controls that demonstrate the change. The release queue review exposed a preselected answer. Thanks to [docheinestages](https://news.ycombinator.com/item?id=50869810) and [mkgiga](https://news.ycombinator.com/item?id=50872631) on HN for questioning what the example showed.
 - Recheck a useful visual cue or interaction after the next edit. The field guide keeps a walk selected across layouts. Inspired by [jjcm’s feedback on iteration](https://news.ycombinator.com/item?id=50873736) and [VladVladikoff on design direction](https://news.ycombinator.com/item?id=50872976) on HN.
 

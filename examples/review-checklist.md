@@ -46,6 +46,7 @@ Apply the checks relevant to this surface. Record untested behaviour separately.
 
 ## Copy
 
+- [ ] Related links and metadata stay distinct when the line wraps. New interface copy uses spacing or labels in place of middle dots and em dashes.
 - [ ] The title describes the task or result. Questions ask for real input.
 - [ ] Remove prompt fragments, repeated headings and totals that add no information. Verify filtered, empty and failed states still make sense.
 - [ ] Required guidance, field labels, permissions, warnings and accessible names survive the edit.
