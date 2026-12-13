@@ -144,9 +144,9 @@ no-slop-ui/
 
 ## The Standard
 
-Think Linear, Raycast, Stripe, GitHub. They do not try to look clever. They make the work legible.
+Start with the task and a screen that already works in your product. Keep what makes the product recognisable. Ask about a missing decision only if it would change the design.
 
-Good generated UI usually has:
+For a work screen without an established design system, start with the following defaults.
 
 - Stable sidebar or toolbar dimensions
 - Clear type hierarchy with normal product-scale text

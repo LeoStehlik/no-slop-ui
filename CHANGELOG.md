@@ -1,5 +1,11 @@
 # Unreleased
 
+## Skill behaviour
+
+- Start with the task and a neighbouring screen. Reuse the product’s components and keep distinctive design choices that help the task. Ask when the missing decision would change the design. Inspired by [Brajeshwar](https://news.ycombinator.com/item?id=50872430), [jjcm](https://news.ycombinator.com/item?id=50870639) and [VladVladikoff](https://news.ycombinator.com/item?id=50872976) on HN.
+- Check what a heading, count or container adds before rewriting it. Keep useful distinctions like filtered results and access permissions. Thanks to [mkgiga](https://news.ycombinator.com/item?id=50872631), [alehlopeh](https://news.ycombinator.com/item?id=50871081), [docheinestages](https://news.ycombinator.com/item?id=50869810) and [snissn](https://news.ycombinator.com/item?id=50871444) on HN.
+- Check alignment in the rendered screen, follow theme preferences and test scrolling across interactive controls. Based on feedback from [VladVladikoff](https://news.ycombinator.com/item?id=50872976), [jasonm23](https://news.ycombinator.com/item?id=50872442) and [hashmap](https://news.ycombinator.com/item?id=50870880) on HN.
+
 ## Documentation and examples
 
 - Refresh the cached README image and give the reader a task. Thanks to [mkgiga on HN](https://news.ycombinator.com/item?id=50872631), [docheinestages on HN](https://news.ycombinator.com/item?id=50869810) and [snissn on HN](https://news.ycombinator.com/item?id=50871444).

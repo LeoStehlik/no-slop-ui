@@ -1,13 +1,13 @@
 # Banned UI Patterns
 
-Every item below is what AI-generated UI does by default. Recognise it. Avoid it.
+Use these defaults where a work screen has no stronger product convention. Preserve established branding and required behaviour.
 
 ## Layout
 
 | Banned | Use instead |
 |--------|-------------|
 | Floating detached sidebar with rounded outer shell | Fixed sidebar, solid bg, 1px border-right |
-| Hero section inside an internal dashboard | Standard page header, h1 + subtitle only |
+| Hero section inside an internal dashboard | One clear title. Add context only if it changes what the user can do or understand. |
 | Metric-card grid as default dashboard layout | Content-first layout — metrics only where they belong |
 | Right-side rail with "Today" schedule | Only if product explicitly requires it |
 | Asymmetric creative layout | Predictable grid/flex |
@@ -19,6 +19,7 @@ Every item below is what AI-generated UI does by default. Recognise it. Avoid it
 | Banned | Use instead |
 |--------|-------------|
 | Glassmorphism / frosted panels | Solid background, subtle border |
+| Cards nested to separate individual fields | Use spacing or a divider. Keep a group boundary when it conveys a separate scope or action. |
 | Floating cards with dramatic shadows | `box-shadow: 0 2px 8px rgba(0,0,0,0.08)` max |
 | Pill buttons everywhere | 6–10px border-radius max |
 | Gradient button backgrounds | Solid fill or outlined |
@@ -94,6 +95,4 @@ Every item below is what AI-generated UI does by default. Recognise it. Avoid it
 
 ## The Rule
 
-**If it feels like the AI default — it is. Pick the harder, cleaner option.**
-
-When in doubt: what would Linear do?
+Compare the result with a neighbouring screen. If a change breaks a familiar pattern, explain the user need that justifies it or keep the existing pattern.
