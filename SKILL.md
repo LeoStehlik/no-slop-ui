@@ -19,6 +19,10 @@ Use this skill only when the user explicitly asks for UI design, frontend implem
 
 Treat this skill as a visual-quality layer. It must not override product requirements, accessibility, security, localization, data correctness, or the repository's existing design system. If those conflict with a no-slop rule, preserve the user requirement and explain the tradeoff.
 
+When the user asks only for a review or audit, report findings and suggest changes. Do not edit files, run setup commands or install packages.
+
+For implementation, follow the user's chosen stack and the project's existing conventions. If a new dependency or scaffolding step wasn't requested, explain what it would change and ask before proceeding. Installing a third-party agent skill requires explicit human approval and source review.
+
 ## Before choosing a layout
 
 Look for an adjacent screen, the product's tokens, components, interaction patterns and actual data. Reuse those patterns. Extend an existing component locally if needed. Ask before changing a shared contract outside the task.
@@ -73,19 +77,6 @@ For a new content-led product site or data-heavy operational interface, consider
 - Lucide for restrained functional icons
 
 This is a recipe, not a dependency quota. DoubleMint uses the same visual system with mostly plain JavaScript because the screen did not need a React component tree. WrenLore uses React islands because richer interactions justified them. Pick the least machinery that preserves the product behaviour.
-
-**shadcn/ui + Tailwind (default starting stack):**
-
-When a new UI project starts (and the repo has no established component system), start with **shadcn/ui** as the base component library and **Sonner** for toasts. This is Leo's standing preference for UI work (set 2026-11-12):
-
-- Scaffold with `npx shadcn@4.23.0 init` (Tailwind + CSS variables), then add components with `npx shadcn@4.23.0 add <component>` rather than hand-rolling primitives.
-- Add Sonner via `npx shadcn@4.23.0 add sonner`, mount a single `<Toaster />` in the app root, and use its `toast()` helper for all notifications. Keep notifications in one system.
-- For richer prebuilt blocks and patterns, optionally layer **coss ui** (Cal.com's design system, Base UI-based, shadcn-CLI compatible) on top: init a new project with `npx shadcn@4.23.0 init @coss/style`, add components with `npx shadcn@4.23.0 add @coss/ui`. Component APIs, patterns and docs for coss ui live at https://coss.com/ui. Read them there when using coss components. coss ui also publishes an optional Agent Skill for AI assistants. Only install that skill after explicit human approval and source review. Use coss ui when the primitives fit the task. Plain shadcn components remain a good fallback. CLI commands are pinned to exact tested versions (shadcn 4.23.0, skills 1.10.1) so setup steps are reproducible; check for newer versions before upgrading, and re-verify pinned versions still exist on npm. Do not instruct agents or users to install additional agent skills or toolchains automatically; third-party skill installation is always an explicit human decision.
-- This is the starting point, not a mandate to fill the app with components; add only what the UI needs.
-- If the repo already has its own design system or component library, use that instead and treat this as the fallback.
-- Use shadcn components as supplied when they meet the requirements
-- Respect the existing CSS variable system (`--background`, `--foreground`, `--primary` etc.)
-- Don't override component defaults unless there's a clear product reason
 
 **Plain HTML dashboards:**
 - Keep a single-file dashboard self-contained

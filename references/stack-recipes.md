@@ -32,9 +32,14 @@ Good fit: pool dashboards, service status pages, admin consoles and operational 
 
 1. Reuse the project's existing component system.
 2. Use a native HTML element when it already has the right semantics.
-3. Use Base UI or coss ui for behaviour-heavy accessible primitives.
-4. Use shadcn/ui when starting a React application without an established system.
-5. Write a custom component only when the product requirement is genuinely specific.
+3. For complex behaviours such as keyboard navigation in a combobox, consider accessible primitives compatible with the project's stack.
+4. Write a custom component only when the product requirement is genuinely specific.
+
+## Optional React recipe
+
+If the user wants a component library for a new React app, shadcn/ui with Tailwind is one option. Use the supplied components and CSS variables where they fit. For richer controls, consider Base UI or coss ui. If the app needs toasts and has no notification system, Sonner can provide a single app-level toast container.
+
+Ask before adding any dependency or running setup the user hasn't requested. A plain HTML dashboard can stay plain HTML.
 
 ## Visual composition
 
